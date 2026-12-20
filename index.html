@@ -121,10 +121,6 @@
 </header>
 
 <main>
-  <section class="hero" style="text-align:center;padding:20px 28px">
-    <button class="welcome-btn" onclick="showWelcome()">আসসালামু আলাইকুম! 👋</button>
-  </section>
-
   <h2 class="section">সব অ্যাপ</h2>
   <div id="content">
     <div class="state"><div class="spinner"></div>অ্যাপের তালিকা লোড হচ্ছে…</div>
@@ -326,7 +322,7 @@ function showAbout(){
       <div class="about-name">শফিউল আলম অ্যাপ স্টোর</div>
       <div class="about-ver">Version 1.0</div>
     </div>
-    <div class="body" style="text-align:center">শফিউল আলমের তৈরি Android অ্যাপগুলো এখান থেকে সরাসরি ইনস্টল করা যাবে।</div>
+    <div class="body" style="text-align:center">আসসালামু আলাইকুম! 👋<br>এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।</div>
     <div class="about-rows">
       <div class="about-row"><div class="ic">👨‍💻</div><div><div class="k">Developer</div><div class="v">শফিউল আলম</div></div></div>
       <div class="about-row"><div class="ic">📍</div><div><div class="k">Location</div><div class="v">ছাতক, সুনামগঞ্জ</div></div></div>
@@ -335,17 +331,6 @@ function showAbout(){
     </div>
     <div class="body" style="text-align:center;color:var(--muted);font-size:13.5px">© ${year} শফিউল আলম। সর্বস্বত্ব সংরক্ষিত।</div>
     <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">বন্ধ করুন</button>`;
-  document.getElementById("overlay").classList.add("open");
-}
-
-function showWelcome(){
-  document.getElementById("sheet").innerHTML = `
-    <div class="head"><div class="icon">👋</div>
-      <div><h3>আসসালামু আলাইকুম!</h3></div>
-      <button class="close" onclick="closeSheet()">✕</button>
-    </div>
-    <div class="body">এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।</div>
-    <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">ঠিক আছে</button>`;
   document.getElementById("overlay").classList.add("open");
 }
 
