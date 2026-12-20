@@ -333,12 +333,6 @@
     <button class="tab" onclick="setTab('game',this)">গেম</button>
     <button class="tab" onclick="setTab('cat',this)">ক্যাটাগরি</button>
   </div>
-  <div class="chips">
-    <button class="chip active" data-cat="all" onclick="setCat('all',this)">🌈 সব অ্যাপ</button>
-    <button class="chip" data-cat="namaz" onclick="setCat('namaz',this)">🕌 নামাজ</button>
-    <button class="chip" data-cat="game" onclick="setCat('game',this)">🎮 গেম</button>
-    <button class="chip" data-cat="hisab" onclick="setCat('hisab',this)">📒 হিসাব</button>
-  </div>
   <h2 class="section" id="appsTitle">সব অ্যাপ</h2>
   <div id="content">
     <div class="state"><div class="spinner"></div>অ্যাপের তালিকা লোড হচ্ছে…</div>
@@ -595,7 +589,7 @@ function navGo(btn, where){
 function setTab(tab, btn){
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
   if (tab === "game") setCat("game", document.querySelector('.chip[data-cat="game"]'));
-  else if (tab === "cat") document.querySelector(".chips").scrollIntoView({behavior:"smooth",block:"center"});
+  else if (tab === "cat"){ setCat("all", null); }
   else {
     setCat("all", document.querySelector('.chip[data-cat="all"]'));
     const sorted = [...APPS].sort((x,y) => tab === "new"
