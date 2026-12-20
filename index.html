@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#9334e6">
+<meta name="theme-color" content="#210635">
 <title>তায়েফ টেলিকম অ্যাপ স্টোর</title>
 <meta name="description" content="শফিউল আলমের অ্যাপ স্টোর — এখান থেকে সরাসরি Android অ্যাপ ইনস্টল করুন।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,6 +248,67 @@
     .bottom-nav button.active{color:#0b57d0;background:transparent;}
     .bottom-nav button.active .ic{background:#c2e7ff;border-radius:999px;padding:2px 20px;}
     .bottom-nav button .ic{padding:2px 20px;}
+  }
+
+  /* ===== MOON color palette =====
+     #F5D5E0 হালকা গোলাপি · #6667AB নীলচে বেগুনি · #7B337E ম্যাজেন্টা বেগুনি
+     #420D4B গাঢ় বেগুনি · #210635 সবচেয়ে গাঢ় */
+  body{background:linear-gradient(180deg,#420D4B 0%,#210635 340px,#210635 100%);
+    color:#F5D5E0;min-height:100vh;}
+  header{background:rgba(33,6,53,.92);box-shadow:0 2px 16px rgba(0,0,0,.45);}
+  header::after{background:linear-gradient(90deg,#6667AB,#7B337E,#F5D5E0,#7B337E,#6667AB);}
+  .logo .mark{background:linear-gradient(135deg,#7B337E,#420D4B);color:#F5D5E0;
+    box-shadow:0 4px 14px rgba(123,51,126,.55);}
+  .logo .name{background:linear-gradient(90deg,#F5D5E0,#c9a7d8,#8f90c4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .search{background:#420D4B;box-shadow:inset 0 0 0 1px #7B337E;color:#F5D5E0;}
+  .search input{color:#F5D5E0;}
+  .search input::placeholder{color:#b79ac4;}
+  .about-btn{background:linear-gradient(90deg,#7B337E,#6667AB);color:#fff;
+    box-shadow:0 3px 12px rgba(123,51,126,.5);}
+  .tabs{border-bottom-color:#420D4B;}
+  .tab{color:#c9a7d8;}
+  .tab.active{color:#F5D5E0;border-bottom-color:#F5D5E0;}
+  .chip{background:#420D4B;border-color:#7B337E;color:#F5D5E0;}
+  .chip.active{background:#F5D5E0!important;color:#420D4B;}
+  .row-app:hover{background:rgba(66,13,75,.65);}
+  .rank{color:#b79ac4;}
+  .row-info h3{color:#F5D5E0;}
+  .row-cat{color:#c9a7d8;}
+  .row-meta{color:#a583b8;}
+  .row-app .icon{box-shadow:0 4px 14px rgba(0,0,0,.5);}
+  .install-sm{background:linear-gradient(90deg,#7B337E,#6667AB);color:#fff;
+    box-shadow:0 4px 12px rgba(123,51,126,.45);}
+  .install-sm:hover{background:linear-gradient(90deg,#933f94,#7a7bc0);}
+  .install{background:linear-gradient(90deg,#7B337E,#6667AB);
+    box-shadow:0 4px 14px rgba(123,51,126,.5);}
+  .install:hover{background:linear-gradient(90deg,#933f94,#7a7bc0);}
+  .state{color:#c9a7d8;}
+  .spinner{border-color:#420D4B;border-top-color:#F5D5E0;}
+  footer{background:transparent;border-top-color:#420D4B;color:#a583b8;}
+  .sheet{background:linear-gradient(180deg,#420D4B,#210635);color:#F5D5E0;}
+  .sheet .meta{color:#c9a7d8;}
+  .sheet .body{color:#ecd7e6;}
+  .close{background:#7B337E;color:#F5D5E0;}
+  .steps{background:rgba(33,6,53,.7);color:#ecd7e6;}
+  .steps b{color:#F5D5E0;}
+  .old{border-top-color:#7B337E;}
+  .old .row{border-bottom-color:rgba(123,51,126,.4);}
+  .old .row span{color:#ecd7e6;}
+  .old .row a{color:#F5D5E0;}
+  .about-logo{background:linear-gradient(135deg,#7B337E,#420D4B);color:#F5D5E0;}
+  .about-ver{color:#c9a7d8;}
+  .about-rows{border-top-color:#7B337E;}
+  .about-row{border-bottom-color:rgba(123,51,126,.4);}
+  .about-row .k{color:#b79ac4;}
+  .about-row .v{color:#F5D5E0;}
+  .toast{background:#420D4B;box-shadow:0 8px 24px rgba(0,0,0,.55);}
+  @media(max-width:640px){
+    .bottom-nav{background:rgba(33,6,53,.97);border-top:1px solid #420D4B;
+      box-shadow:0 -4px 18px rgba(0,0,0,.5);}
+    .bottom-nav button{color:#b79ac4;}
+    .bottom-nav button.active{color:#F5D5E0;background:transparent;}
+    .bottom-nav button.active .ic{background:#7B337E;color:#F5D5E0;}
   }
 </style>
 </head>
