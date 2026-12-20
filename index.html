@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9334e6">
 <title>তায়েফ টেলিকম অ্যাপ স্টোর</title>
 <meta name="description" content="শফিউল আলমের অ্যাপ স্টোর — এখান থেকে সরাসরি Android অ্যাপ ইনস্টল করুন।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,6 +170,41 @@
     .banner{padding:22px 20px;}
     .banner h1{font-size:23px;}
   }
+
+  /* ===== ফোনের জন্য অ্যাপের মতো ডিজাইন ===== */
+  .bottom-nav{display:none;}
+  @media(max-width:640px){
+    body{padding-bottom:76px;}
+    main{padding:16px 14px 30px;}
+    .banner{border-radius:20px;padding:20px 18px;margin-bottom:16px;}
+    .banner h1{font-size:21px;}
+    .banner p{font-size:14.5px;}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;margin-bottom:10px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+    .chips::-webkit-scrollbar{display:none;}
+    .chip{flex:none;padding:10px 18px;font-size:15px;}
+    h2.section{font-size:19px;margin-bottom:12px;}
+    .grid{grid-template-columns:1fr;gap:14px;}
+    .card{padding:18px 16px 16px;border-radius:20px;}
+    .card .icon{width:72px;height:72px;border-radius:18px;}
+    .card h3{font-size:19px;}
+    .desc{-webkit-line-clamp:3;font-size:15px;}
+    .install{padding:14px;font-size:16.5px;min-height:52px;display:grid;place-items:center;}
+    .details-link{padding:10px;font-size:15px;min-height:44px;}
+    .search{padding:12px 16px;}
+    .search input{font-size:16px;}
+    .sheet{border-radius:24px 24px 0 0;padding:22px 18px 30px;}
+    footer{padding-bottom:16px;}
+    .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+      background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+      border-top:1px solid #e3e6e3;box-shadow:0 -4px 18px rgba(60,64,67,.14);
+      padding:6px 10px calc(6px + env(safe-area-inset-bottom));}
+    .bottom-nav button{flex:1;background:none;border:0;font-family:inherit;cursor:pointer;
+      display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 5px;
+      font-size:13px;font-weight:600;color:#5f6368;border-radius:14px;min-height:54px;}
+    .bottom-nav button .ic{font-size:22px;line-height:1.15;}
+    .bottom-nav button.active{color:#7b1fa2;background:#f3e8fd;}
+  }
 </style>
 </head>
 <body>
@@ -192,7 +228,7 @@
     <button class="chip" data-cat="game" onclick="setCat('game',this)">🎮 গেম</button>
     <button class="chip" data-cat="hisab" onclick="setCat('hisab',this)">📒 হিসাব</button>
   </div>
-  <h2 class="section">সব অ্যাপ</h2>
+  <h2 class="section" id="appsTitle">সব অ্যাপ</h2>
   <div id="content">
     <div class="state"><div class="spinner"></div>অ্যাপের তালিকা লোড হচ্ছে…</div>
   </div>
@@ -202,6 +238,12 @@
   তায়েফ টেলিকম অ্যাপ স্টোর<br>
   Play Store-এর বাইরে থেকে ইনস্টল বলে Android ফোন প্রথমবার অনুমতি (allow) চাইতে পারে — একবার অনুমতি দিলেই হবে।
 </footer>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="navGo(this,'top')"><span class="ic">🏠</span>হোম</button>
+  <button onclick="navGo(this,'apps')"><span class="ic">📱</span>অ্যাপ</button>
+  <button onclick="navGo(this,'about')"><span class="ic">ℹ️</span>About</button>
+</nav>
 
 <div class="toast" id="toast"></div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()">
@@ -423,6 +465,14 @@ function showAbout(){
     <div class="body" style="text-align:center;color:var(--muted);font-size:13.5px">© ${year} শফিউল আলম। সর্বস্বত্ব সংরক্ষিত।</div>
     <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">বন্ধ করুন</button>`;
   document.getElementById("overlay").classList.add("open");
+}
+
+
+function navGo(btn, where){
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b === btn));
+  if (where === "top") window.scrollTo({top:0, behavior:"smooth"});
+  else if (where === "apps") document.getElementById("appsTitle").scrollIntoView({behavior:"smooth", block:"start"});
+  else if (where === "about") showAbout();
 }
 
 function closeSheet(){ document.getElementById("overlay").classList.remove("open"); }
