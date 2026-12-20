@@ -34,6 +34,9 @@
   .hero{background:linear-gradient(120deg,#e7f6ef,#f4fbf7); border:1px solid #d7ecdf;
     border-radius:20px; padding:28px; margin-bottom:30px;}
   .hero h1{font-size:28px; line-height:1.35; margin-bottom:6px;}
+  .welcome-btn{background:var(--green);color:#fff;border:0;border-radius:999px;
+    padding:14px 30px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit}
+  .welcome-btn:hover{background:var(--green-dark)}
   .hero p{color:var(--muted); font-size:16px;}
   h2.section{font-size:20px; margin:6px 0 16px;}
 
@@ -104,9 +107,8 @@
 </header>
 
 <main>
-  <section class="hero">
-    <h1>আসসালামু আলাইকুম! 👋</h1>
-    <p>এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।</p>
+  <section class="hero" style="text-align:center;padding:20px 28px">
+    <button class="welcome-btn" onclick="showWelcome()">আসসালামু আলাইকুম! 👋</button>
   </section>
 
   <h2 class="section">সব অ্যাপ</h2>
@@ -297,6 +299,17 @@ function openApp(i){
       old.map(v => `<div class="row"><span>${esc(v.version)} · ${sizeMB(v.size)} · ${dateBn(v.date)}</span>
         <a href="${esc(v.apkUrl)}">ডাউনলোড</a></div>`).join("") + `</div>` : ""}`;
   hydrateBuiltinLinks();
+  document.getElementById("overlay").classList.add("open");
+}
+
+function showWelcome(){
+  document.getElementById("sheet").innerHTML = `
+    <div class="head"><div class="icon">👋</div>
+      <div><h3>আসসালামু আলাইকুম!</h3></div>
+      <button class="close" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="body">এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।</div>
+    <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">ঠিক আছে</button>`;
   document.getElementById("overlay").classList.add("open");
 }
 
