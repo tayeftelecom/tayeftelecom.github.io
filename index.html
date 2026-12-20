@@ -60,6 +60,10 @@
     border-radius:50%; margin:0 auto 16px; animation:spin 0.8s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
+  .toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:60;background:#1f2937;color:#fff;
+    padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
   .overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); display:none;
     align-items:flex-end; justify-content:center; z-index:50;}
   .overlay.open{display:flex;}
@@ -117,6 +121,7 @@
   Play Store-এর বাইরে থেকে ইনস্টল বলে Android ফোন প্রথমবার অনুমতি (allow) চাইতে পারে — একবার অনুমতি দিলেই হবে।
 </footer>
 
+<div class="toast" id="toast"></div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()">
   <div class="sheet" id="sheet"></div>
 </div>
@@ -188,22 +193,35 @@ function iconHTML(app, cls="icon"){
 }
 
 
-function downloadBuiltin(i){
+const BUILTIN_URLS = {};
+function builtinURL(i){
+  if (BUILTIN_URLS[i]) return BUILTIN_URLS[i];
   const a = APPS[i].latest;
   const bin = atob(a.apkBase64);
   const bytes = new Uint8Array(bin.length);
   for (let j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
-  const url = URL.createObjectURL(new Blob([bytes], {type:"application/vnd.android.package-archive"}));
-  const link = document.createElement("a");
-  link.href = url; link.download = a.fileName || "app.apk";
-  document.body.appendChild(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return BUILTIN_URLS[i] = URL.createObjectURL(
+    new Blob([bytes], {type:"application/vnd.android.package-archive"}));
+}
+let toastTimer;
+function showDownloadToast(){
+  const t = document.getElementById("toast");
+  t.textContent = "ডাউনলোড শুরু হয়েছে। ফোনের ওপরে নোটিফিকেশন বা Downloads ফোল্ডারে দেখুন। ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিয়ে ইনস্টল করুন।";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 8000);
+}
+function hydrateBuiltinLinks(){
+  document.querySelectorAll("a[data-builtin]").forEach(link => {
+    link.href = builtinURL(Number(link.dataset.builtin));
+    link.addEventListener("click", showDownloadToast);
+  });
 }
 function installHTML(app, i, style=""){
   const a = app.latest;
   return a.apkBase64
-    ? `<button class="install" style="border:0;width:100%;${style}" onclick="downloadBuiltin(${i})">ইনস্টল করুন</button>`
-    : `<a class="install" style="${style}" href="${esc(a.apkUrl)}">ইনস্টল করুন</a>`;
+    ? `<a class="install" style="${style}" data-builtin="${i}" download="${esc(a.fileName || "app.apk")}">ইনস্টল করুন</a>`
+    : `<a class="install" style="${style}" href="${esc(a.apkUrl)}" onclick="showDownloadToast()">ইনস্টল করুন</a>`;
 }
 
 function render(list){
@@ -226,6 +244,7 @@ function render(list){
       <button class="details-link" onclick="openApp(${i})">বিস্তারিত দেখুন</button>
     </article>`;
   }).join("") + `</div>`;
+  hydrateBuiltinLinks();
 }
 
 function openApp(i){
@@ -248,6 +267,7 @@ function openApp(i){
     ${old.length ? `<div class="old"><h4>আগের ভার্সন</h4>` +
       old.map(v => `<div class="row"><span>${esc(v.version)} · ${sizeMB(v.size)} · ${dateBn(v.date)}</span>
         <a href="${esc(v.apkUrl)}">ডাউনলোড</a></div>`).join("") + `</div>` : ""}`;
+  hydrateBuiltinLinks();
   document.getElementById("overlay").classList.add("open");
 }
 
