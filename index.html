@@ -108,6 +108,67 @@
     .hero h1{font-size:23px;}
     .upload-btn{padding:9px 13px; font-size:14px;}
   }
+
+  /* ===== Play Store-এর মতো রঙিন ডিজাইন ===== */
+  body{background:linear-gradient(180deg,#e8f0fe 0,#fce8e6 220px,#fef7e0 420px,#e6f4ea 650px,#fff 900px);}
+  header{background:rgba(255,255,255,.96);border-bottom:0;box-shadow:0 2px 14px rgba(60,64,67,.14);}
+  header::after{content:"";display:block;height:4px;
+    background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc04 50% 75%,#34a853 75% 100%);}
+  .logo .mark{background:conic-gradient(from 210deg,#4285f4,#34a853,#fbbc04,#ea4335,#4285f4);
+    border-radius:12px;box-shadow:0 4px 12px rgba(66,133,244,.4);}
+  .logo .name{background:linear-gradient(90deg,#1a73e8,#9334e6,#d93025,#e8710a,#188038);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .search{background:#fff;border:0;box-shadow:0 1px 6px rgba(60,64,67,.25);}
+  .about-btn{background:linear-gradient(90deg,#4285f4,#9334e6);color:#fff;border:0;
+    box-shadow:0 3px 10px rgba(147,52,230,.35);}
+  .about-btn:hover{background:linear-gradient(90deg,#3367d6,#7b1fa2);}
+  .banner{position:relative;overflow:hidden;border-radius:24px;padding:26px 28px;margin-bottom:22px;color:#fff;
+    background:linear-gradient(115deg,#1a73e8 0%,#9334e6 45%,#d93025 80%,#e8710a 100%);
+    box-shadow:0 10px 28px rgba(147,52,230,.35);}
+  .banner::before,.banner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);}
+  .banner::before{width:190px;height:190px;right:-50px;top:-90px;}
+  .banner::after{width:120px;height:120px;right:90px;bottom:-80px;background:rgba(251,188,4,.35);}
+  .banner h1{font-size:27px;line-height:1.35;position:relative;z-index:1;}
+  .banner p{font-size:16px;opacity:.95;position:relative;z-index:1;margin-top:4px;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;}
+  .chip{border:0;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600;cursor:pointer;
+    font-family:inherit;color:#3c4043;background:#fff;box-shadow:0 1px 5px rgba(60,64,67,.22);
+    transition:transform .12s, box-shadow .12s;}
+  .chip:hover{transform:translateY(-1px);}
+  .chip.active{color:#fff;}
+  .chip[data-cat="all"].active{background:linear-gradient(90deg,#4285f4,#9334e6,#ea4335);}
+  .chip[data-cat="namaz"].active{background:#188038;}
+  .chip[data-cat="game"].active{background:#9334e6;}
+  .chip[data-cat="hisab"].active{background:#e8710a;}
+  h2.section{display:inline-block;padding-bottom:5px;
+    border-bottom:4px solid;border-image:linear-gradient(90deg,#4285f4,#ea4335,#fbbc04,#34a853) 1;}
+  .card{border:0;border-radius:20px;box-shadow:0 2px 10px rgba(60,64,67,.13);position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;}
+  .card:nth-child(4n+1)::before{background:linear-gradient(90deg,#4285f4,#34a853);}
+  .card:nth-child(4n+2)::before{background:linear-gradient(90deg,#9334e6,#d93025);}
+  .card:nth-child(4n+3)::before{background:linear-gradient(90deg,#e8710a,#fbbc04);}
+  .card:nth-child(4n+4)::before{background:linear-gradient(90deg,#d93025,#9334e6);}
+  .card:hover{box-shadow:0 12px 30px rgba(60,64,67,.2);}
+  .card .icon{box-shadow:0 5px 14px rgba(60,64,67,.28);}
+  .cat-badge{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;margin-top:3px;}
+  .cat-namaz{background:#e6f4ea;color:#137333;}
+  .cat-game{background:#f3e8fd;color:#7b1fa2;}
+  .cat-hisab{background:#fef7e0;color:#b06000;}
+  .cat-other{background:#e8f0fe;color:#1a56db;}
+  .install{background:linear-gradient(90deg,#34a853,#188038);box-shadow:0 4px 12px rgba(24,128,56,.35);}
+  .install:hover{background:linear-gradient(90deg,#2b8a44,#146c2e);}
+  .details-link{color:#1a73e8;}
+  .about-logo{background:conic-gradient(from 210deg,#4285f4,#34a853,#fbbc04,#ea4335,#4285f4);}
+  footer{background:rgba(255,255,255,.7);}
+  @media(max-width:640px){
+    .bar{flex-wrap:wrap;padding:12px 16px;gap:10px;}
+    .logo{font-size:17px;}
+    .logo span.name{display:inline;}
+    .search{order:3;flex-basis:100%;}
+    .about-btn{margin-left:auto;}
+    .banner{padding:22px 20px;}
+    .banner h1{font-size:23px;}
+  }
 </style>
 </head>
 <body>
@@ -121,6 +182,16 @@
 </header>
 
 <main>
+  <section class="banner">
+    <h1>তায়েফ টেলিকম অ্যাপ স্টোর 🎉</h1>
+    <p>আমার তৈরি Android অ্যাপ — পছন্দের অ্যাপে ইনস্টল করুন চাপ দিলেই ফোনে ডাউনলোড হয়ে যাবে।</p>
+  </section>
+  <div class="chips">
+    <button class="chip active" data-cat="all" onclick="setCat('all',this)">🌈 সব অ্যাপ</button>
+    <button class="chip" data-cat="namaz" onclick="setCat('namaz',this)">🕌 নামাজ</button>
+    <button class="chip" data-cat="game" onclick="setCat('game',this)">🎮 গেম</button>
+    <button class="chip" data-cat="hisab" onclick="setCat('hisab',this)">📒 হিসাব</button>
+  </div>
   <h2 class="section">সব অ্যাপ</h2>
   <div id="content">
     <div class="state"><div class="spinner"></div>অ্যাপের তালিকা লোড হচ্ছে…</div>
@@ -266,10 +337,30 @@ function installHTML(app, i, style=""){
     : `<a class="install" style="${style}" href="${esc(a.apkUrl)}" onclick="showDownloadToast()">ইনস্টল করুন</a>`;
 }
 
+
+function catOf(name){
+  if (/নামাজ|namaz/i.test(name)) return ["namaz","🕌 নামাজ"];
+  if (/2048|game|গেম/i.test(name)) return ["game","🎮 গেম"];
+  if (/হিসাব|hisab|khata/i.test(name)) return ["hisab","📒 হিসাব"];
+  return ["other","📱 অ্যাপ"];
+}
+let currentCat = "all";
+function applyFilter(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  render(APPS.filter(a =>
+    (currentCat === "all" || catOf(a.name)[0] === currentCat) &&
+    (!q || a.name.toLowerCase().includes(q) || (a.latest.desc||"").toLowerCase().includes(q))));
+}
+function setCat(cat, btn){
+  currentCat = cat;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+  applyFilter();
+}
+
 function render(list){
   const el = document.getElementById("content");
   if (!list.length){
-    el.innerHTML = `<div class="state">এখনো কোনো অ্যাপ যোগ হয়নি।</div>`;
+    el.innerHTML = `<div class="state">এই বিভাগে কোনো অ্যাপ পাওয়া যায়নি।</div>`;
     return;
   }
   el.innerHTML = `<div class="grid">` + list.map(app => {
@@ -277,6 +368,7 @@ function render(list){
     return `<article class="card">
       <div class="top">${iconHTML(app)}
         <div><h3>${esc(app.name)}</h3>
+        <span class="cat-badge cat-${catOf(app.name)[0]}">${catOf(app.name)[1]}</span>
         <div class="meta">${esc(a.version)} · ${sizeMB(a.size)}<br>
         ${bn(a.downloads)} বার ডাউনলোড · ${dateBn(a.date)}</div></div>
       </div>
@@ -336,12 +428,7 @@ function showAbout(){
 function closeSheet(){ document.getElementById("overlay").classList.remove("open"); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
-document.getElementById("search").addEventListener("input", e => {
-  const q = e.target.value.trim().toLowerCase();
-  render(q ? APPS.filter(a =>
-    a.name.toLowerCase().includes(q) ||
-    (a.latest.desc||"").toLowerCase().includes(q)) : APPS);
-});
+document.getElementById("search").addEventListener("input", applyFilter);
 
 async function load(){
   const info = repoInfo();
