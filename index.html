@@ -100,7 +100,6 @@
   <div class="bar">
     <div class="logo"><div class="mark">▶</div><span class="name">শফিউল আলম অ্যাপ স্টোর</span></div>
     <label class="search">🔍 <input id="search" type="search" placeholder="অ্যাপ খুঁজুন…"></label>
-    <button class="upload-btn" onclick="openGuide()">＋ অ্যাপ আপলোড</button>
   </div>
 </header>
 
@@ -258,8 +257,7 @@ function installHTML(app, i, style=""){
 function render(list){
   const el = document.getElementById("content");
   if (!list.length){
-    el.innerHTML = `<div class="state">এখনো কোনো অ্যাপ যোগ হয়নি।<br>
-      ওপরে <b>＋ অ্যাপ আপলোড</b> বাটনে চাপ দিয়ে প্রথম অ্যাপটি যোগ করুন।</div>`;
+    el.innerHTML = `<div class="state">এখনো কোনো অ্যাপ যোগ হয়নি।</div>`;
     return;
   }
   el.innerHTML = `<div class="grid">` + list.map(app => {
@@ -299,30 +297,6 @@ function openApp(i){
       old.map(v => `<div class="row"><span>${esc(v.version)} · ${sizeMB(v.size)} · ${dateBn(v.date)}</span>
         <a href="${esc(v.apkUrl)}">ডাউনলোড</a></div>`).join("") + `</div>` : ""}`;
   hydrateBuiltinLinks();
-  document.getElementById("overlay").classList.add("open");
-}
-
-function openGuide(){
-  const info = repoInfo();
-  const url = info ? `https://github.com/${info.owner}/${info.repo}/releases/new` : "https://github.com";
-  document.getElementById("sheet").innerHTML = `
-    <div class="head"><div class="icon">＋</div>
-      <div><h3>নতুন অ্যাপ আপলোড</h3>
-      <div class="meta">শুধু স্টোরের মালিকই আপলোড করতে পারবেন</div></div>
-      <button class="close" onclick="closeSheet()">✕</button>
-    </div>
-    <div class="steps" style="margin-top:0">
-      <b>যেভাবে আপলোড করবেন:</b><br>
-      ১. নিচের বাটনে চাপ দিন, GitHub-এ নিজের অ্যাকাউন্টে লগইন করুন।<br>
-      ২. <b>Tag</b> ঘরে লিখুন অ্যাপের নাম ও ভার্সন, যেমন: <b>namaz-time-v10.3</b><br>
-      ৩. <b>Release title</b> ঘরে অ্যাপের নাম লিখুন, যেমন: <b>নামাজ টাইম</b><br>
-      ৪. <b>Describe this release</b> ঘরে অ্যাপের বর্ণনা লিখুন।<br>
-      ৫. <b>Attach binaries</b> অংশে APK ফাইলটি টেনে ছাড়ুন। চাইলে অ্যাপের আইকনের ছবি (PNG) ও সঙ্গে দিন।<br>
-      ৬. <b>Publish release</b> চাপ দিন — সঙ্গে সঙ্গে এই স্টোরে অ্যাপটি দেখা যাবে।<br><br>
-      একই অ্যাপের নতুন ভার্সন দিলে শুধু Tag-এ নতুন ভার্সন নম্বর লিখলেই হবে;
-      স্টোরে সবসময় সবচেয়ে নতুনটাই আগে দেখাবে।
-    </div>
-    <a class="install" style="margin-top:18px" href="${url}" target="_blank" rel="noopener">GitHub-এ আপলোড করুন</a>`;
   document.getElementById("overlay").classList.add("open");
 }
 
