@@ -271,7 +271,7 @@
   .tab.active{color:#1D1D1F;border-bottom-color:#1D1D1F;}
   .chip{background:#FFFFFF;border-color:#007AFF;color:#1D1D1F;}
   .chip.active{background:#1D1D1F!important;color:#FFFFFF;}
-  .row-app:hover{background:rgba(66,13,75,.65);}
+  .row-app:hover{background:rgba(0,122,255,.07);}
   .rank{color:#86868B;}
   .row-info h3{color:#1D1D1F;}
   .row-cat{color:#6E6E73;}
@@ -288,13 +288,13 @@
   footer{background:transparent;border-top-color:#FFFFFF;color:#86868B;}
   .sheet{background:linear-gradient(180deg,#FFFFFF,#F5F5F7);color:#1D1D1F;}
   .sheet .meta{color:#6E6E73;}
-  .sheet .body{color:#E8E8ED;}
+  .sheet .body{color:#1D1D1F;}
   .close{background:#007AFF;color:#1D1D1F;}
-  .steps{background:rgba(33,6,53,.7);color:#E8E8ED;}
+  .steps{background:#E8E8ED;color:#1D1D1F;}
   .steps b{color:#1D1D1F;}
   .old{border-top-color:#007AFF;}
   .old .row{border-bottom-color:rgba(0,122,255,.4);}
-  .old .row span{color:#E8E8ED;}
+  .old .row span{color:#1D1D1F;}
   .old .row a{color:#1D1D1F;}
   .about-logo{background:linear-gradient(135deg,#007AFF,#1D1D1F);color:#fff;}
   .about-ver{color:#6E6E73;}
@@ -302,13 +302,43 @@
   .about-row{border-bottom-color:rgba(0,122,255,.4);}
   .about-row .k{color:#86868B;}
   .about-row .v{color:#1D1D1F;}
-  .toast{background:#FFFFFF;box-shadow:0 8px 24px rgba(0,0,0,.55);}
+  .toast{background:#1D1D1F;color:#F5F5F7;box-shadow:0 8px 24px rgba(0,0,0,.55);}
   @media(max-width:640px){
-    .bottom-nav{background:rgba(33,6,53,.97);border-top:1px solid #FFFFFF;
+    .bottom-nav{background:rgba(245,245,247,.97);border-top:1px solid #E8E8ED;
       box-shadow:0 -4px 18px rgba(0,0,0,.5);}
     .bottom-nav button{color:#86868B;}
     .bottom-nav button.active{color:#1D1D1F;background:transparent;}
     .bottom-nav button.active .ic{background:#007AFF;color:#1D1D1F;}
+  }
+
+  /* ===== Dark mode ===== */
+  body.dark{background:linear-gradient(180deg,#1C1C1E 0%,#000000 340px,#000000 100%);color:#F5F5F7;}
+  body.dark header{background:rgba(28,28,30,.92);box-shadow:0 2px 16px rgba(0,0,0,.5);}
+  body.dark .logo .name{background:linear-gradient(90deg,#F5F5F7,#F5F5F7);-webkit-background-clip:text;background-clip:text;}
+  body.dark .search{background:#1C1C1E;box-shadow:inset 0 0 0 1px #38383A;color:#F5F5F7;}
+  body.dark .search input{color:#F5F5F7;}
+  body.dark .banner{background:#1C1C1E;color:#F5F5F7;border-color:#38383A;}
+  body.dark .tabs{border-bottom-color:#38383A;}
+  body.dark .tab{color:#AAAAAA;}
+  body.dark .tab.active{color:#F5F5F7;border-bottom-color:#F5F5F7;}
+  body.dark .row-app:hover{background:rgba(0,122,255,.14);}
+  body.dark .row-info h3{color:#F5F5F7;}
+  body.dark .row-cat{color:#AAAAAA;}
+  body.dark .row-meta{color:#86868B;}
+  body.dark .state{color:#AAAAAA;}
+  body.dark footer{border-top-color:#38383A;color:#86868B;}
+  body.dark .sheet{background:linear-gradient(180deg,#1C1C1E,#000000);color:#F5F5F7;}
+  body.dark .sheet .meta{color:#AAAAAA;}
+  body.dark .sheet .body{color:#F5F5F7;}
+  body.dark .steps{background:#2C2C2E;color:#F5F5F7;}
+  body.dark .steps b{color:#F5F5F7;}
+  body.dark .old .row span{color:#F5F5F7;}
+  body.dark .old .row a{color:#007AFF;}
+  body.dark .about-row .v{color:#F5F5F7;}
+  body.dark .toast{background:#F5F5F7;color:#1D1D1F;}
+  @media(max-width:640px){
+    body.dark .bottom-nav{background:rgba(28,28,30,.97);border-top:1px solid #38383A;}
+    body.dark .bottom-nav button.active{color:#F5F5F7;}
   }
 </style>
 </head>
@@ -318,6 +348,7 @@
   <div class="bar">
     <div class="logo"><div class="mark">▶</div><span class="name">তায়েফ টেলিকম অ্যাপ স্টোর</span></div>
     <label class="search">🔍 <input id="search" type="search" placeholder="অ্যাপ খুঁজুন…"></label>
+    <button class="about-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
     <button class="about-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
     <button class="about-btn" onclick="showAbout()">ℹ️ About</button>
   </div>
@@ -397,6 +428,20 @@ const STR = {
     subNamaz:"Prayer times",subGame:"Puzzle game",subHisab:"Income & expense accounts",subWifi:"Router login & speed test",subStore:"Store app",subOther:"Android app"}
 };
 const T = k => STR[LANG][k];
+
+/* ===== Dark mode ===== */
+function applyTheme(){
+  const dark = localStorage.getItem("storeTheme") === "dark";
+  document.body.classList.toggle("dark", dark);
+  const b = document.getElementById("darkBtn"); if (b) b.textContent = dark ? "☀️" : "🌙";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#000000" : "#F5F5F7");
+}
+function toggleDark(){
+  const dark = document.body.classList.contains("dark");
+  localStorage.setItem("storeTheme", dark ? "light" : "dark");
+  applyTheme();
+}
 function toggleLang(){ LANG = LANG === "bn" ? "en" : "bn"; localStorage.setItem("storeLang", LANG); applyLang(); if (APPS.length) applyFilter(); }
 function applyLang(){
   document.documentElement.lang = LANG;
@@ -530,6 +575,14 @@ function openLock(i){
   ov.style.display = "flex";
   document.getElementById("lockTitle").textContent = app.name;
   document.getElementById("lockText").textContent = T("lockText");
+  const _dark = document.body.classList.contains("dark");
+  const _box = ov.firstElementChild;
+  _box.style.background = _dark ? "#1C1C1E" : "#FFFFFF";
+  _box.style.color = _dark ? "#F5F5F7" : "#1D1D1F";
+  const _inp = document.getElementById("lockInput");
+  _inp.style.background = _dark ? "#000000" : "#F5F5F7";
+  _inp.style.color = _dark ? "#F5F5F7" : "#1D1D1F";
+  document.getElementById("lockCancel").style.color = _dark ? "#F5F5F7" : "#1D1D1F";
   document.getElementById("lockInput").placeholder = T("password");
   document.getElementById("lockGo").textContent = T("install");
   document.getElementById("lockCancel").textContent = T("cancel");
@@ -745,6 +798,7 @@ async function load(){
   }
 }
 applyLang();
+applyTheme();
 load();
 </script>
 </body>
