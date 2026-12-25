@@ -318,6 +318,7 @@
   <div class="bar">
     <div class="logo"><div class="mark">▶</div><span class="name">তায়েফ টেলিকম অ্যাপ স্টোর</span></div>
     <label class="search">🔍 <input id="search" type="search" placeholder="অ্যাপ খুঁজুন…"></label>
+    <button class="about-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
     <button class="about-btn" onclick="showAbout()">ℹ️ About</button>
   </div>
 </header>
@@ -361,6 +362,62 @@
    GitHub Pages-এ থাকলে owner/repo নিজে থেকেই ধরা পড়ে।
    অন্য কোথাও রাখলে নিচে নিজের GitHub username আর repo-র নাম লিখুন। */
 const CONFIG = { owner: "", repo: "" };
+/* ===== ভাষা / Language ===== */
+let LANG = localStorage.getItem("storeLang") || "bn";
+const STR = {
+  bn:{store:"তায়েফ টেলিকম অ্যাপ স্টোর",search:"অ্যাপ খুঁজুন…",banner:"আমার তৈরি Android অ্যাপ — পছন্দের অ্যাপে ইনস্টল করুন চাপ দিলেই ফোনে ডাউনলোড হয়ে যাবে।",
+    top:"সেরা অ্যাপ",new:"নতুন",game:"গেম",cat:"ক্যাটাগরি",allApps:"সব অ্যাপ",apps:"অ্যাপ",find:"খুঁজুন",
+    footer:"Play Store-এর বাইরে থেকে ইনস্টল বলে Android ফোন প্রথমবার অনুমতি (allow) চাইতে পারে — একবার অনুমতি দিলেই হবে।",
+    install:"ইনস্টল করুন",installSm:"ইনস্টল",times:"বার",downloads:"বার ডাউনলোড",updated:"সর্বশেষ আপডেট",noDesc:"কোনো বর্ণনা দেওয়া হয়নি।",
+    lockedNote:"🔒 পাসওয়ার্ড দিয়ে সুরক্ষিত — ইনস্টল করতে পাসওয়ার্ড লাগবে",
+    steps:"<b>ইনস্টল করার নিয়ম:</b><br>১. ওপরে <b>ইনস্টল করুন</b> চাপ দিন, APK ফাইলটি ডাউনলোড হবে।<br>২. ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিন।<br>৩. ফোন অনুমতি (allow) চাইলে <b>Allow / অনুমতি দিন</b> চাপ দিন।<br>৪. <b>Install</b> চাপ দিলেই অ্যাপটি ফোনে বসে যাবে।",
+    oldVer:"আগের ভার্সন",download:"ডাউনলোড",empty:"এই বিভাগে কোনো অ্যাপ পাওয়া যায়নি।",
+    toastDone:"ডাউনলোড শুরু হয়েছে। ফোনের ওপরে নোটিফিকেশন বা Downloads ফোল্ডারে দেখুন। ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিয়ে ইনস্টল করুন।",
+    downloading:"ডাউনলোড হচ্ছে… ",unlocking:"পাসওয়ার্ড দিয়ে খোলা হচ্ছে…",dlFail:"ডাউনলোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    lockText:"এই অ্যাপটি পাসওয়ার্ড দিয়ে সুরক্ষিত। ইনস্টল করতে পাসওয়ার্ড দিন।",password:"পাসওয়ার্ড",cancel:"বাতিল",
+    checking:"যাচাই হচ্ছে…",wrongPw:"পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।",
+    welcome:"আসসালামু আলাইকুম! 👋<br>এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।",
+    devName:"শফিউল আলম",loc:"ছাতক, সুনামগঞ্জ",rights:"সর্বস্বত্ব সংরক্ষিত।",close:"বন্ধ করুন",
+    catNamaz:T("catNamaz"),catGame:T("catGame"),catHisab:T("catHisab"),catWifi:T("catWifi"),catStore:T("catStore"),catOther:T("catOther"),
+    subNamaz:"নামাজের সময়সূচী",subGame:"পাজল গেম",subHisab:"আয়-ব্যয়ের হিসাব",subWifi:"রাউটার লগইন ও স্পিড টেস্ট",subStore:"স্টোর অ্যাপ",subOther:"Android অ্যাপ"},
+  en:{store:"Tayef Telecom App Store",search:"Search apps…",banner:"My own Android apps — tap Install on any app and it will download to your phone.",
+    top:"Top apps",new:"New",game:"Games",cat:"Categories",allApps:"All apps",apps:"Apps",find:"Search",
+    footer:"Since this installs from outside the Play Store, your Android phone may ask for permission the first time — allow it once and you are set.",
+    install:"Install",installSm:"Install",times:"downloads",downloads:"downloads",updated:"Last updated",noDesc:"No description given.",
+    lockedNote:"🔒 Password protected — a password is needed to install",
+    steps:"<b>How to install:</b><br>1. Tap <b>Install</b> above and the APK file will download.<br>2. When the download finishes, tap the file.<br>3. If your phone asks for permission, tap <b>Allow</b>.<br>4. Tap <b>Install</b> and the app will be on your phone.",
+    oldVer:"Older versions",download:"Download",empty:"No apps found in this category.",
+    toastDone:"Download started. Check the notification at the top of your phone or the Downloads folder. When it finishes, tap the file to install.",
+    downloading:"Downloading… ",unlocking:"Unlocking with password…",dlFail:"Download failed — check your internet connection and try again.",
+    lockText:"This app is password protected. Enter the password to install.",password:"Password",cancel:"Cancel",
+    checking:"Checking…",wrongPw:"Wrong password. Please try again.",
+    welcome:"Assalamu alaikum! 👋<br>Here you will find my Android apps. Tap <b>Install</b> on any app and it will download and install on your phone.",
+    devName:"Shafiul Alam",loc:"Chhatak, Sunamganj",rights:"All rights reserved.",close:"Close",
+    catNamaz:"🕌 Prayer",catGame:"🎮 Games",catHisab:"📒 Accounts",catWifi:"📶 WiFi",catStore:"🛍️ Store",catOther:"📱 Apps",
+    subNamaz:"Prayer times",subGame:"Puzzle game",subHisab:"Income & expense accounts",subWifi:"Router login & speed test",subStore:"Store app",subOther:"Android app"}
+};
+const T = k => STR[LANG][k];
+function toggleLang(){ LANG = LANG === "bn" ? "en" : "bn"; localStorage.setItem("storeLang", LANG); applyLang(); if (APPS.length) applyFilter(); }
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = T("store");
+  const nameEl = document.querySelector(".logo .name"); if (nameEl) nameEl.textContent = T("store");
+  const s = document.getElementById("search"); if (s) s.placeholder = T("search");
+  const lb = document.getElementById("langBtn"); if (lb) lb.textContent = LANG === "bn" ? "🌐 English" : "🌐 বাংলা";
+  const tabs = document.querySelectorAll(".tab");
+  if (tabs.length >= 4){ tabs[0].textContent = T("top"); tabs[1].textContent = T("new"); tabs[2].textContent = T("game"); tabs[3].textContent = T("cat"); }
+  const bh = document.querySelector(".banner h1"); if (bh) bh.textContent = T("store") + " 🎉";
+  const bp = document.querySelector(".banner p"); if (bp) bp.textContent = T("banner");
+  const at = document.getElementById("appsTitle"); if (at) at.textContent = T("allApps");
+  const ft = document.querySelector("footer"); if (ft) ft.innerHTML = T("store") + "<br>" + T("footer");
+  const nav = document.querySelectorAll(".bottom-nav button");
+  if (nav.length >= 4){
+    nav[0].innerHTML = '<span class="ic">🎮</span>' + T("game");
+    nav[1].innerHTML = '<span class="ic">⊞</span>' + T("apps");
+    nav[2].innerHTML = '<span class="ic">🔍</span>' + T("find");
+  }
+}
+
 
 function repoInfo(){
   if (CONFIG.owner && CONFIG.repo) return CONFIG;
@@ -373,7 +430,7 @@ function repoInfo(){
   return null;
 }
 
-const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const bn = n => LANG === "en" ? String(n) : String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function sizeMB(bytes){
@@ -386,7 +443,7 @@ function versionOf(release){
   return m ? "v" + m[1] : (release.tag_name || "");
 }
 function dateBn(iso){
-  try { return new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(new Date(iso)); }
+  try { return new Intl.DateTimeFormat(LANG === "en" ? "en-GB" : "bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(new Date(iso)); }
   catch(e){ return ""; }
 }
 
@@ -436,7 +493,7 @@ function builtinURL(i){
 let toastTimer;
 function showDownloadToast(){
   const t = document.getElementById("toast");
-  t.textContent = "ডাউনলোড শুরু হয়েছে। ফোনের ওপরে নোটিফিকেশন বা Downloads ফোল্ডারে দেখুন। ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিয়ে ইনস্টল করুন।";
+  t.textContent = T("toastDone");
   t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 8000);
@@ -462,16 +519,20 @@ function openLock(i){
     ov.innerHTML = `<div style="background:#FFFFFF;color:#1D1D1F;border:1px solid #007AFF;border-radius:18px;padding:22px;width:100%;max-width:340px;text-align:center;font-family:inherit">
       <div style="font-size:34px">🔒</div>
       <div id="lockTitle" style="font-weight:700;font-size:17px;margin:6px 0 4px"></div>
-      <div style="font-size:13px;opacity:.85;margin-bottom:14px">এই অ্যাপটি পাসওয়ার্ড দিয়ে সুরক্ষিত। ইনস্টল করতে পাসওয়ার্ড দিন।</div>
-      <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" placeholder="পাসওয়ার্ড" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #007AFF;background:#F5F5F7;color:#1D1D1F;font-size:16px;text-align:center;outline:none">
+      <div id="lockText" style="font-size:13px;opacity:.85;margin-bottom:14px"></div>
+      <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" placeholder="" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #007AFF;background:#F5F5F7;color:#1D1D1F;font-size:16px;text-align:center;outline:none">
       <div id="lockErr" style="color:#ff8fa3;font-size:13px;min-height:18px;margin:8px 0 2px"></div>
-      <button id="lockGo" class="install" style="border:0;width:100%;cursor:pointer;font:inherit;margin-top:6px">ইনস্টল করুন</button>
-      <button id="lockCancel" style="border:0;background:none;color:#1D1D1F;opacity:.8;cursor:pointer;font:inherit;margin-top:12px">বাতিল</button>
+      <button id="lockGo" class="install" style="border:0;width:100%;cursor:pointer;font:inherit;margin-top:6px"></button>
+      <button id="lockCancel" style="border:0;background:none;color:#1D1D1F;opacity:.8;cursor:pointer;font:inherit;margin-top:12px"></button>
     </div>`;
     document.body.appendChild(ov);
   }
   ov.style.display = "flex";
   document.getElementById("lockTitle").textContent = app.name;
+  document.getElementById("lockText").textContent = T("lockText");
+  document.getElementById("lockInput").placeholder = T("password");
+  document.getElementById("lockGo").textContent = T("install");
+  document.getElementById("lockCancel").textContent = T("cancel");
   const input = document.getElementById("lockInput");
   const err = document.getElementById("lockErr");
   input.value = ""; err.textContent = "";
@@ -480,7 +541,7 @@ function openLock(i){
   document.getElementById("lockCancel").onclick = close;
   ov.onclick = (e)=>{ if (e.target === ov) close(); };
   const submit = async ()=>{
-    err.textContent = "যাচাই হচ্ছে…";
+    err.textContent = T("checking");
     try {
       const key = await deriveKey(input.value, app.latest.encSalt);
       const ok = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64bytes(app.latest.encCheckIv)}, key, b64bytes(app.latest.encCheck));
@@ -489,7 +550,7 @@ function openLock(i){
       window._lockPw[i] = input.value;
       close(); downloadParts(i);
     } catch(e) {
-      err.textContent = "পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।";
+      err.textContent = T("wrongPw");
       input.value = ""; input.focus();
     }
   };
@@ -504,19 +565,19 @@ async function downloadParts(i){
   try{
     let b64 = "";
     for(let p=0;p<a.parts.length;p++){
-      t.textContent = "ডাউনলোড হচ্ছে… " + Math.round(p/a.parts.length*100) + "%";
+      t.textContent = T("downloading") + bn(Math.round(p/a.parts.length*100)) + "%";
       t.classList.add("show");
       const res = await fetch(a.parts[p]);
       if(!res.ok) throw new Error("part "+p);
       b64 += await res.text();
     }
-    t.textContent = "ডাউনলোড হচ্ছে… ১০০%";
+    t.textContent = T("downloading") + bn(100) + "%";
     const bin = atob(b64); b64 = null;
     const bytes = new Uint8Array(bin.length);
     for(let j=0;j<bin.length;j++) bytes[j]=bin.charCodeAt(j);
     let outBytes = bytes;
     if (a.encrypted) {
-      t.textContent = "পাসওয়ার্ড দিয়ে খোলা হচ্ছে…";
+      t.textContent = T("unlocking");
       const key = await deriveKey(window._lockPw[i], a.encSalt);
       outBytes = new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64bytes(a.encIv)}, key, bytes));
       delete window._lockPw[i];
@@ -528,7 +589,7 @@ async function downloadParts(i){
     setTimeout(()=>URL.revokeObjectURL(url),120000);
     showDownloadToast();
   }catch(e){
-    t.textContent = "ডাউনলোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+    t.textContent = T("dlFail");
     t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>t.classList.remove("show"),6000);
@@ -537,20 +598,20 @@ async function downloadParts(i){
 function installHTML(app, i, style=""){
   const a = app.latest;
   return a.parts
-    ? `<button class="install" style="border:0;width:100%;cursor:pointer;font:inherit;${style}" onclick="downloadParts(${i})">ইনস্টল করুন</button>`
+    ? `<button class="install" style="border:0;width:100%;cursor:pointer;font:inherit;${style}" onclick="downloadParts(${i})">${T("install")}</button>`
     : a.apkBase64
-    ? `<a class="install" style="${style}" data-builtin="${i}" download="${esc(a.fileName || "app.apk")}">ইনস্টল করুন</a>`
-    : `<a class="install" style="${style}" href="${esc(a.apkUrl)}" onclick="showDownloadToast()">ইনস্টল করুন</a>`;
+    ? `<a class="install" style="${style}" data-builtin="${i}" download="${esc(a.fileName || "app.apk")}">${T("install")}</a>`
+    : `<a class="install" style="${style}" href="${esc(a.apkUrl)}" onclick="showDownloadToast()">${T("install")}</a>`;
 }
 
 
 function catOf(name){
-  if (/নামাজ|namaz/i.test(name)) return ["namaz","🕌 নামাজ"];
-  if (/2048|game|গেম/i.test(name)) return ["game","🎮 গেম"];
-  if (/হিসাব|hisab|khata/i.test(name)) return ["hisab","📒 হিসাব"];
-  if (/ওয়াইফাই|wifi/i.test(name)) return ["wifi","📶 ওয়াইফাই"];
-  if (/স্টোর|store/i.test(name)) return ["store","🛍️ স্টোর"];
-  return ["other","📱 অ্যাপ"];
+  if (/নামাজ|namaz/i.test(name)) return ["namaz",T("catNamaz")];
+  if (/2048|game|গেম/i.test(name)) return ["game",T("catGame")];
+  if (/হিসাব|hisab|khata/i.test(name)) return ["hisab",T("catHisab")];
+  if (/ওয়াইফাই|wifi/i.test(name)) return ["wifi",T("catWifi")];
+  if (/স্টোর|store/i.test(name)) return ["store",T("catStore")];
+  return ["other",T("catOther")];
 }
 let currentCat = "all";
 function applyFilter(){
@@ -568,24 +629,24 @@ function setCat(cat, btn){
 function render(list){
   const el = document.getElementById("content");
   if (!list.length){
-    el.innerHTML = `<div class="state">এই বিভাগে কোনো অ্যাপ পাওয়া যায়নি।</div>`;
+    el.innerHTML = `<div class="state">${T("empty")}</div>`;
     return;
   }
   el.innerHTML = list.map((app, idx) => {
     const a = app.latest, i = APPS.indexOf(app), cat = catOf(app.name);
-    const sub = cat[0]==="namaz" ? "নামাজের সময়সূচী" : cat[0]==="game" ? "পাজল গেম" : cat[0]==="hisab" ? "আয়-ব্যয়ের হিসাব" : cat[0]==="wifi" ? "রাউটার লগইন ও স্পিড টেস্ট" : cat[0]==="store" ? "স্টোর অ্যাপ" : "Android অ্যাপ";
+    const sub = cat[0]==="namaz" ? T("subNamaz") : cat[0]==="game" ? T("subGame") : cat[0]==="hisab" ? T("subHisab") : cat[0]==="wifi" ? T("subWifi") : cat[0]==="store" ? T("subStore") : T("subOther");
     const btn = a.parts
-      ? `<button class="install-sm" onclick="event.stopPropagation();downloadParts(${i})">ইনস্টল</button>`
+      ? `<button class="install-sm" onclick="event.stopPropagation();downloadParts(${i})">${T("installSm")}</button>`
       : a.apkBase64
-      ? `<a class="install-sm" data-builtin="${i}" download="${esc(a.fileName || "app.apk")}" onclick="event.stopPropagation()">ইনস্টল</a>`
-      : `<a class="install-sm" href="${esc(a.apkUrl)}" onclick="event.stopPropagation();showDownloadToast()">ইনস্টল</a>`;
+      ? `<a class="install-sm" data-builtin="${i}" download="${esc(a.fileName || "app.apk")}" onclick="event.stopPropagation()">${T("installSm")}</a>`
+      : `<a class="install-sm" href="${esc(a.apkUrl)}" onclick="event.stopPropagation();showDownloadToast()">${T("installSm")}</a>`;
     return `<article class="row-app" onclick="openApp(${i})">
       <div class="rank">${bn(idx+1)}</div>
       ${iconHTML(app)}
       <div class="row-info">
         <h3>${esc(app.name)}</h3>
         <div class="row-cat">${cat[1].replace(/^\S+\s/,"")} • ${sub}</div>
-        <div class="row-meta">⬇ ${bn(a.downloads)} বার &nbsp; ${sizeMB(a.size)} &nbsp; ${esc(a.version)}</div>
+        <div class="row-meta">⬇ ${bn(a.downloads)} ${T("times")} &nbsp; ${sizeMB(a.size)} &nbsp; ${esc(a.version)}</div>
       </div>
       ${btn}
     </article>`;
@@ -599,20 +660,16 @@ function openApp(i){
   document.getElementById("sheet").innerHTML = `
     <div class="head">${iconHTML(app)}
       <div><h3>${esc(app.name)}</h3>
-      <div class="meta">${esc(a.version)} · ${sizeMB(a.size)} · ${bn(a.downloads)} বার ডাউনলোড<br>${a.locked ? "🔒 পাসওয়ার্ড দিয়ে সুরক্ষিত — ইনস্টল করতে পাসওয়ার্ড লাগবে<br>" : ""}
-      সর্বশেষ আপডেট: ${dateBn(a.date)}</div></div>
+      <div class="meta">${esc(a.version)} · ${sizeMB(a.size)} · ${bn(a.downloads)} ${T("downloads")}<br>${a.locked ? T("lockedNote") + "<br>" : ""}
+      ${T("updated")}: ${dateBn(a.date)}</div></div>
       <button class="close" onclick="closeSheet()">✕</button>
     </div>
     ${installHTML(app, APPS.indexOf(app))}
-    <div class="body">${esc(a.desc || "কোনো বর্ণনা দেওয়া হয়নি।")}</div>
-    <div class="steps"><b>ইনস্টল করার নিয়ম:</b><br>
-      ১. ওপরে <b>ইনস্টল করুন</b> চাপ দিন, APK ফাইলটি ডাউনলোড হবে।<br>
-      ২. ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিন।<br>
-      ৩. ফোন অনুমতি (allow) চাইলে <b>Allow / অনুমতি দিন</b> চাপ দিন।<br>
-      ৪. <b>Install</b> চাপ দিলেই অ্যাপটি ফোনে বসে যাবে।</div>
-    ${old.length ? `<div class="old"><h4>আগের ভার্সন</h4>` +
+    <div class="body">${esc(a.desc || T("noDesc"))}</div>
+    <div class="steps">${T("steps")}</div>
+    ${old.length ? `<div class="old"><h4>${T("oldVer")}</h4>` +
       old.map(v => `<div class="row"><span>${esc(v.version)} · ${sizeMB(v.size)} · ${dateBn(v.date)}</span>
-        <a href="${esc(v.apkUrl)}">ডাউনলোড</a></div>`).join("") + `</div>` : ""}`;
+        <a href="${esc(v.apkUrl)}">${T("download")}</a></div>`).join("") + `</div>` : ""}`;
   hydrateBuiltinLinks();
   document.getElementById("overlay").classList.add("open");
 }
@@ -624,17 +681,17 @@ function showAbout(){
       <button class="close" onclick="closeSheet()">✕</button></div>
     <div class="about-hero">
       <div class="about-logo">▶</div>
-      <div class="about-name">তায়েফ টেলিকম অ্যাপ স্টোর</div>
+      <div class="about-name">${T("store")}</div>
       <div class="about-ver">Version 1.0</div>
     </div>
-    <div class="body" style="text-align:center">আসসালামু আলাইকুম! 👋<br>এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।</div>
+    <div class="body" style="text-align:center">${T("welcome")}</div>
     <div class="about-rows">
-      <div class="about-row"><div class="ic">👨‍💻</div><div><div class="k">Developer</div><div class="v">শফিউল আলম</div></div></div>
-      <div class="about-row"><div class="ic">📍</div><div><div class="k">Location</div><div class="v">ছাতক, সুনামগঞ্জ</div></div></div>
+      <div class="about-row"><div class="ic">👨‍💻</div><div><div class="k">Developer</div><div class="v">${T("devName")}</div></div></div>
+      <div class="about-row"><div class="ic">📍</div><div><div class="k">Location</div><div class="v">${T("loc")}</div></div></div>
       <div class="about-row"><div class="ic">🌐</div><div><div class="k">Website</div><div class="v">tayeftelecom.github.io</div></div></div>
     </div>
-    <div class="body" style="text-align:center;color:var(--muted);font-size:13.5px">© ${year} শফিউল আলম। সর্বস্বত্ব সংরক্ষিত।</div>
-    <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">বন্ধ করুন</button>`;
+    <div class="body" style="text-align:center;color:var(--muted);font-size:13.5px">© ${year} ${T("devName")}। ${T("rights")}</div>
+    <button class="install" style="border:0;width:100%;cursor:pointer;font:inherit" onclick="closeSheet()">${T("close")}</button>`;
   document.getElementById("overlay").classList.add("open");
 }
 
@@ -687,6 +744,7 @@ async function load(){
       ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।</div>`;
   }
 }
+applyLang();
 load();
 </script>
 </body>
