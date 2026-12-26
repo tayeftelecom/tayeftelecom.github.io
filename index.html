@@ -409,7 +409,7 @@ const STR = {
     checking:"যাচাই হচ্ছে…",wrongPw:"পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।",
     welcome:"আসসালামু আলাইকুম! 👋<br>এখানে আমার তৈরি Android অ্যাপগুলো পাবেন। পছন্দের অ্যাপে <b>ইনস্টল করুন</b> চাপ দিলেই ফোনে ডাউনলোড হয়ে ইনস্টল হবে।",
     devName:"শফিউল আলম",loc:"ছাতক, সুনামগঞ্জ",rights:"সর্বস্বত্ব সংরক্ষিত।",close:"বন্ধ করুন",
-    catNamaz:T("catNamaz"),catGame:T("catGame"),catHisab:T("catHisab"),catWifi:T("catWifi"),catStore:T("catStore"),catOther:T("catOther"),
+    catNamaz:"🕌 নামাজ",catGame:"🎮 গেম",catHisab:"📒 হিসাব",catWifi:"📶 ওয়াইফাই",catStore:"🛍️ স্টোর",catOther:"📱 অ্যাপ",
     subNamaz:"নামাজের সময়সূচী",subGame:"পাজল গেম",subHisab:"আয়-ব্যয়ের হিসাব",subWifi:"রাউটার লগইন ও স্পিড টেস্ট",subStore:"স্টোর অ্যাপ",subOther:"Android অ্যাপ"},
   en:{store:"Tayef Telecom App Store",search:"Search apps…",banner:"My own Android apps — tap Install on any app and it will download to your phone.",
     top:"Top apps",new:"New",game:"Games",cat:"Categories",allApps:"All apps",apps:"Apps",find:"Search",
@@ -776,25 +776,28 @@ document.getElementById("search").addEventListener("input", applyFilter);
 
 async function load(){
   const info = repoInfo();
-  const el = document.getElementById("content");
-  if (!info){
-    el.innerHTML = `<div class="state">স্টোরটি এখনো GitHub-এর সঙ্গে যুক্ত হয়নি।<br>
-      GitHub Pages-এ প্রকাশ হলেই অ্যাপের তালিকা এখানে নিজে থেকে আসবে।</div>`;
-    return;
-  }
+  /* Show the built-in catalogue at once, so the list can never stay
+     stuck on the loading spinner while GitHub is checked. */
+  APPS = BUILTIN_APPS.map(b => ({name:b.name, latest:b, versions:[b]}));
+  try { render(APPS); } catch(e) {}
+  if (!info) return;
   try{
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
     const res = await fetch(`https://api.github.com/repos/${info.owner}/${info.repo}/releases?per_page=100`,
-      { headers: { "Accept": "application/vnd.github+json" } });
+      { headers: { "Accept": "application/vnd.github+json" }, signal: ctl.signal });
+    clearTimeout(timer);
     if (!res.ok) throw new Error(res.status);
-    APPS = parseReleases(await res.json());
-    for (const b of BUILTIN_APPS)
-      if (!APPS.some(a => a.name === b.name))
-        APPS.push({ name: b.name, latest: b, versions: [b] });
-    render(APPS);
+    const releases = parseReleases(await res.json());
+    if (releases.length){
+      APPS = releases;
+      for (const b of BUILTIN_APPS)
+        if (!APPS.some(a => a.name === b.name))
+          APPS.push({ name: b.name, latest: b, versions: [b] });
+      render(APPS);
+    }
   }catch(e){
-    APPS = BUILTIN_APPS.map(b => ({name:b.name, latest:b, versions:[b]})); render(APPS); return;
-    el.innerHTML = `<div class="state">অ্যাপের তালিকা এখন লোড করা যাচ্ছে না।<br>
-      ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।</div>`;
+    /* Built-in list is already on screen; nothing more to do. */
   }
 }
 applyLang();
