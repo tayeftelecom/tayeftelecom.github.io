@@ -340,6 +340,14 @@
     body.dark .bottom-nav{background:rgba(28,28,30,.97);border-top:1px solid #38383A;}
     body.dark .bottom-nav button.active{color:#F5F5F7;}
   }
+@media(max-width:640px){
+  /* Phone: hide only the top About button; language + dark mode stay visible */
+  #darkBtn,#langBtn{display:inline-block;padding:8px 12px;font-size:13.5px;}
+  .logo{margin-right:auto;}
+  .search{order:3;flex:1 1 55%;min-width:0;}
+  #search{min-width:0;width:100%;}
+  #langBtn{order:4;}
+}
 </style>
 </head>
 <body>
@@ -350,7 +358,7 @@
     <label class="search">🔍 <input id="search" type="search" placeholder="অ্যাপ খুঁজুন…"></label>
     <button class="about-btn" id="darkBtn" onclick="toggleDark()">🌙</button>
     <button class="about-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
-    <button class="about-btn" onclick="showAbout()">ℹ️ About</button>
+    <button class="about-btn" id="aboutBtn" onclick="showAbout()">ℹ️ About</button>
   </div>
 </header>
 
